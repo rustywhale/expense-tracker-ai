@@ -8,10 +8,11 @@ import Navigation from '@/components/Navigation';
 import Dashboard from '@/components/Dashboard';
 import ExpenseForm from '@/components/ExpenseForm';
 import ExpenseList from '@/components/ExpenseList';
+import MonthlyInsights from '@/components/MonthlyInsights';
 
 export default function Home() {
   const [expenses, setExpenses] = useState<Expense[]>([]);
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'expenses'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'expenses' | 'categories' | 'insights'>('dashboard');
   const [showAddForm, setShowAddForm] = useState(false);
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
 
@@ -103,6 +104,10 @@ export default function Home() {
               onEditExpense={handleEditExpense}
             />
           </div>
+        )}
+
+        {activeTab === 'insights' && (
+          <MonthlyInsights expenses={expenses} />
         )}
       </main>
     </div>

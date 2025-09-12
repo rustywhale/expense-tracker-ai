@@ -1,11 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { BarChart3, Plus, List, Menu, X, Download } from 'lucide-react';
+import { BarChart3, Plus, List, Menu, X, Download, PieChart, TrendingUp } from 'lucide-react';
 
 interface NavigationProps {
-  activeTab: 'dashboard' | 'expenses';
-  onTabChange: (tab: 'dashboard' | 'expenses') => void;
+  activeTab: 'dashboard' | 'expenses' | 'categories' | 'insights';
+  onTabChange: (tab: 'dashboard' | 'expenses' | 'categories' | 'insights') => void;
   onAddExpense: () => void;
   onExport: () => void;
 }
@@ -14,8 +14,10 @@ export default function Navigation({ activeTab, onTabChange, onAddExpense, onExp
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { id: 'dashboard' as const, label: 'Dashboard', icon: BarChart3 },
-    { id: 'expenses' as const, label: 'Expenses', icon: List },
+    { id: 'dashboard' as const, label: 'Dashboard', icon: BarChart3, href: '/' },
+    { id: 'expenses' as const, label: 'Expenses', icon: List, href: '/?tab=expenses' },
+    { id: 'categories' as const, label: 'Categories', icon: PieChart, href: '/categories' },
+    { id: 'insights' as const, label: 'Monthly Insights', icon: TrendingUp, href: '/?tab=insights' },
   ];
 
   return (
@@ -32,9 +34,17 @@ export default function Navigation({ activeTab, onTabChange, onAddExpense, onExp
                 {navItems.map((item) => {
                   const Icon = item.icon;
                   return (
-                    <button
+                    <a
                       key={item.id}
-                      onClick={() => onTabChange(item.id)}
+                      href={item.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        if (item.id === 'categories') {
+                          window.location.href = item.href;
+                        } else {
+                          onTabChange(item.id);
+                        }
+                      }}
                       className={`flex items-center px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                         activeTab === item.id
                           ? 'bg-blue-100 text-blue-700'
@@ -43,7 +53,7 @@ export default function Navigation({ activeTab, onTabChange, onAddExpense, onExp
                     >
                       <Icon className="h-4 w-4 mr-2" />
                       {item.label}
-                    </button>
+                    </a>
                   );
                 })}
               </div>
@@ -87,11 +97,17 @@ export default function Navigation({ activeTab, onTabChange, onAddExpense, onExp
               {navItems.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <button
+                  <a
                     key={item.id}
-                    onClick={() => {
-                      onTabChange(item.id);
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
                       setIsMobileMenuOpen(false);
+                      if (item.id === 'categories') {
+                        window.location.href = item.href;
+                      } else {
+                        onTabChange(item.id);
+                      }
                     }}
                     className={`flex items-center w-full px-3 py-2 rounded-md text-base font-medium transition-colors ${
                       activeTab === item.id
@@ -101,7 +117,7 @@ export default function Navigation({ activeTab, onTabChange, onAddExpense, onExp
                   >
                     <Icon className="h-5 w-5 mr-3" />
                     {item.label}
-                  </button>
+                  </a>
                 );
               })}
               
