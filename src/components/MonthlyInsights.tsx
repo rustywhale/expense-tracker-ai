@@ -119,7 +119,7 @@ export default function MonthlyInsights({ expenses }: MonthlyInsightsProps) {
             </h3>
             
             <div className="space-y-4">
-              {monthlyData.topCategories.map((category, index) => (
+              {monthlyData.topCategories.map((category) => (
                 <div key={category.name} className="flex items-center gap-4">
                   <div 
                     className="w-1 h-12 rounded"
